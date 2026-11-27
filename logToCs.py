@@ -780,17 +780,30 @@ def main():  # pylint: disable=too-many-branches
     args = parser.parse_args()
 
     if args.input == "-" and args.input_named:
-        with open(
-            args.input_named, encoding="utf_8", errors="surrogateescape"
-        ) as input_file:
-            text = input_file.read()
+        input_name = args.input_named
     elif args.input != "-":
-        with open(
-            args.input, encoding="utf_8", errors="surrogateescape"
-        ) as input_file:
-            text = input_file.read()
+        input_name = args.input
     else:
+        input_name = None
+
+    if input_name is None:
         text = sys.stdin.read()
+    else:
+        try:
+            with open(
+                input_name, encoding="utf_8", errors="surrogateescape"
+            ) as input_file:
+                text = input_file.read()
+        except OSError as exc:
+            reason = exc.strerror or str(exc)
+            if os.environ.get("GITHUB_ACTIONS") == "true":
+                print(f"::error::Cannot read input file '{input_name}': {reason}")
+            else:
+                print(
+                    f"error: cannot read input file '{input_name}': {reason}",
+                    file=sys.stderr,
+                )
+            sys.exit(1)
 
     root_path = os.path.join(args.root, "")
 

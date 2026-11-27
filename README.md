@@ -50,7 +50,7 @@ optional arguments:
 
 ```yaml
   - name: Convert Raw Log to Checkstyle format (launch action)
-    uses: mdeweerd/logToCheckStyle@v2026.8.2
+    uses: mdeweerd/logToCheckStyle@v202611.1
     if: ${{ failure() }}
     with:
       in: ${{ env.RAW_LOG }}
