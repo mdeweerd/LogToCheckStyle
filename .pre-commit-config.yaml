@@ -79,10 +79,10 @@ repos:
       - id: python-bandit-vulnerability-check
         #args: [--skip, 'B101,B311', --recursive, .]
         args: [--recursive, ., --skip, 'B101,B404,B603']
-  - repo: https://github.com/fsouza/autoflake8
-    rev: v0.4.1
+  - repo: https://github.com/PyCQA/autoflake
+    rev: 6d9dd2716540ab776f29c7b896cd3052ef4619b2  # v2.4.0
     hooks:
-      - id: autoflake8
+      - id: autoflake
         args: [-i, -r, --expand-star-imports]
   - repo: https://github.com/psf/black
     rev: 26.5.1
