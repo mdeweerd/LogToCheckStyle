@@ -107,7 +107,7 @@ repos:
       - id: isort
         args: [--profile, black]
   - repo: https://github.com/pylint-dev/pylint
-    rev: v4.1.4
+    rev: v4.1.5
     hooks:
       - id: pylint
         additional_dependencies:
